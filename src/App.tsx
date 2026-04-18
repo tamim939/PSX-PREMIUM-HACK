@@ -244,6 +244,75 @@ export default function App() {
   const totalSignals = history.filter(h => h.resultStatus !== 'Pending').length;
   const accuracy = signalSurety; // Use Surety % for display
 
+  // MAINTENANCE MODE TOGGLE
+  // Set to 'true' to show maintenance notice, 'false' to restore website.
+  const isMaintenanceMode = true;
+
+  if (isMaintenanceMode) {
+    return (
+      <div className="h-screen bg-black flex flex-col items-center justify-center p-6 text-center font-sans">
+        <div className="max-w-md w-full p-8 rounded-3xl bg-[#0d1f0d] border-2 border-green-500/30 shadow-[0_0_50px_rgba(0,255,0,0.1)] relative overflow-hidden group">
+          {/* Decorative scanner line */}
+          <div className="absolute top-0 left-0 w-full h-[2px] bg-green-500/20 shadow-[0_0_15px_rgba(74,222,128,0.5)] animate-[scan_3s_linear_infinite]" />
+          
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="space-y-6"
+          >
+            <div className="w-20 h-20 rounded-full border-2 border-yellow-500 mx-auto flex items-center justify-center bg-yellow-500/10 mb-2">
+              <Zap size={40} className="text-yellow-500 animate-pulse" />
+            </div>
+            
+            <h1 className="text-2xl font-black text-green-400 tracking-tighter uppercase">
+              SERVER STATUS: <span className="text-red-500">OFFLINE</span>
+            </h1>
+            
+            <div className="space-y-4 py-4 border-y border-green-500/10">
+              <p className="text-sm text-green-500/80 font-medium leading-relaxed">
+                This website has been temporarily disabled by our server. 
+                The API connection for <span className="text-yellow-400 font-bold">𝗣𝗦𝗫 𝙋𝙍𝙀𝙈𝙄𝙐𝙈 𝙃𝘼𝘾𝙆</span> is currently closed.
+              </p>
+              
+              <div className="bg-black/40 p-3 rounded-xl border border-red-500/20">
+                <p className="text-[10px] text-red-400 font-mono tracking-wider font-bold">
+                  ERROR_CODE: 503_SERVER_DISABLED
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-4 pt-2">
+              <p className="text-[11px] text-gray-500">
+                আমাদের সার্ভার থেকে ওয়েবসাইটটি বর্তমানে বন্ধ রাখা হয়েছে। 
+                পুনরায় চালু হওয়ার পর্যন্ত অপেক্ষা করুন।
+              </p>
+              
+              <button 
+                onClick={() => window.open(TELEGRAM_URL, '_blank')}
+                className="w-full bg-linear-to-r from-green-500 to-yellow-500 text-black font-black py-4 rounded-xl shadow-[0_5px_15px_rgba(0,255,0,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all text-xs uppercase flex items-center justify-center gap-2"
+              >
+                <MessageCircle size={18} /> Join Telegram For Updates
+              </button>
+            </div>
+          </motion.div>
+        </div>
+        
+        {/* Animated background particles */}
+        <div className="fixed inset-0 pointer-events-none opacity-20 z-[-1]">
+          {[...Array(10)].map((_, i) => (
+            <motion.div
+              key={i}
+              initial={{ x: Math.random() * 100 + "%", y: "110%" }}
+              animate={{ y: "-10%" }}
+              transition={{ duration: Math.random() * 10 + 10, repeat: Infinity, ease: "linear" }}
+              className="absolute w-[1px] h-20 bg-green-500"
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   useEffect(() => {
     if (!calcBalance || !calcSteps) {
       setCalcResultHtml("");
