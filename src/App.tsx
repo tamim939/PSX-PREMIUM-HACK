@@ -288,10 +288,10 @@ export default function App() {
               </p>
               
               <button 
-                onClick={() => window.open(TELEGRAM_URL, '_blank')}
+                onClick={() => window.open(DEVELOPER_TELEGRAM, '_blank')}
                 className="w-full bg-linear-to-r from-green-500 to-yellow-500 text-black font-black py-4 rounded-xl shadow-[0_5px_15px_rgba(0,255,0,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all text-xs uppercase flex items-center justify-center gap-2"
               >
-                <MessageCircle size={18} /> Join Telegram For Updates
+                <MessageCircle size={18} /> Contact @TRADER_TAMIM_3
               </button>
             </div>
           </motion.div>
